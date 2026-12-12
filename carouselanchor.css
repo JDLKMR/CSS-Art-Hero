@@ -1,0 +1,30 @@
+/*
+  Carousel Bottom Anchor
+  Injected only when "Carousel Bottom Anchor" is not Off.
+
+  Pins the bottom of the carousel capsule a fixed distance (px) above the bottom
+  edge of the home screen, so it sits in the same place on handheld and on any
+  docked display. The "Carousel Height" and "Carousel Height - Fine Control"
+  settings are ignored while this is active. Hero Height settings still apply to
+  the hero art only.
+
+  Distance = Carousel Bottom Anchor + Fine Control + --met-carousel-anchor-trim
+  (--met-carousel-anchor-trim is a constant fudge factor in shared.css, 0px by default).
+*/
+
+/* 1. Neutralise the carousel-height offset on the inner container.
+      shared.css moves the container by (carousel height - hero height) and its parent by
+      the hero height; cancelling the hero part here leaves the container at its natural spot. */
+.gamepadhomerecentgames_RecentGamesInnerContainer_282X0 {
+    top: calc(-1 * (var(--met-hero-height-ones) + var(--met-hero-height-tens))) !important;
+}
+
+/* 2. Bottom-align the carousel contents inside its (100vh tall) box, then place the
+      bottom of that box relative to the screen bottom.
+        1vh    = cancels the -1vh margin-top on the recent games container
+        2.8em  = how far the capsule media hangs below its item (bottom: -2.8em in shared.css) */
+.basicgamecarousel_BasicGameCarousel_3MdH5 {
+    display: flex !important;
+    align-items: flex-end !important;
+    top: calc(1vh - 2.8em - (var(--met-carousel-anchor-tens) + var(--met-carousel-anchor-ones) + var(--met-carousel-anchor-trim))) !important;
+}
